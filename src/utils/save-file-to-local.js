@@ -1,7 +1,7 @@
 import createHttpError from 'http-errors';
-import { PERMANENT_UPLOAD_DIR } from '../constants/paths';
-import { getEnvVar } from './getEnvVar';
-import { ENV_VARS } from '../constants/envVars';
+import { PERMANENT_UPLOAD_DIR } from '../constants/paths.js';
+import { getEnvVar } from './getEnvVar.js';
+import { ENV_VARS } from '../constants/envVars.js';
 import path from 'node:path';
 import fs from 'node:fs/promises';
 

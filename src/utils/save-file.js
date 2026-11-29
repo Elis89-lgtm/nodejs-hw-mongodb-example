@@ -1,7 +1,7 @@
 import createHttpError from 'http-errors';
 import { ENV_VARS } from '../constants/envVars.js';
 import { getEnvVar } from './getEnvVar.js';
-import { saveFileToCloudinary } from './save-file-to-cloudinary';
+import { saveFileToCloudinary } from './save-file-to-cloudinary.js';
 import { saveFileToLocal } from './save-file-to-local.js';
 
 export const saveFile = async (file) => {
