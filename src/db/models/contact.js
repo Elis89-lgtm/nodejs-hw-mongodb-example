@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose';
+import { CONTACT_TYPES } from '../../constants/contactType.js';
 
 const contactSchema = new Schema(
   {
@@ -25,9 +26,14 @@ const contactSchema = new Schema(
     },
     contactType: {
       type: String,
-      enum: ['work', 'home', 'personal'],
+      enum: CONTACT_TYPES,
       required: true,
       default: 'personal',
+    },
+    photo: {
+      type: String,
+      required: false,
+      default: '',
     },
   },
   {

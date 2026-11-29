@@ -4,6 +4,7 @@ import {
   getAllContacts,
   getContactById,
   updateContact,
+  uploadContactsAvatar,
   upsertContact,
 } from '../services/contacts.js';
 import {
@@ -49,7 +50,7 @@ export const getContactByIdController = async (req, res) => {
 
 export const createContactController = async (req, res) => {
   const payload = { ...req.body, userId: req.user._id };
-  const newContact = await createContact(payload);
+  const newContact = await createContact(payload, req.file);
 
   return res.status(201).json({
     status: 201,
@@ -63,6 +64,7 @@ export const patchContactController = async (req, res) => {
   const contact = await updateContact(contactId, req.body, {
     upsert: false,
     userId: req.user._id,
+    file: req.file,
   });
   return res.json({
     message: `Successfully updated contact with id ${contactId}`,
@@ -82,6 +84,16 @@ export const upsertContactController = async (req, res) => {
   return res.status(status).json({
     message: `Successfully updated contact with id ${contactId}`,
     status,
+    data: contact,
+  });
+};
+
+export const uploadContactsAvatarController = async (req, res) => {
+  const { contactId } = req.params;
+  const contact = await uploadContactsAvatar(contactId, req.file, req.user._id);
+  return res.json({
+    message: `Successfully updated contacts foto with id ${contactId}!`,
+    status: 200,
     data: contact,
   });
 };

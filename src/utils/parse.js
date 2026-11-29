@@ -1,3 +1,5 @@
+import { CONTACT_TYPES } from '../constants/contactType.js';
+
 const parseNumber = (value, defaultValue) => {
   if (typeof value !== 'string') {
     return defaultValue;
@@ -50,8 +52,7 @@ export const parseSortParams = (obj) => {
   };
 };
 export const parseContactType = (value) => {
-  const allowed = ['work', 'home', 'personal'];
-  return allowed.includes(value) ? value : undefined;
+  return CONTACT_TYPES.includes(value) ? value : undefined;
 };
 export const parseFiltersContacts = (obj) => {
   return {

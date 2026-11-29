@@ -8,6 +8,7 @@ import { notFoundHandler } from './middlewares/notFoundHandler.js';
 import { requestIdMiddleware } from './middlewares/request-id-middleware.js';
 import router from './routers/index.js';
 import cookieParser from 'cookie-parser';
+import { PERMANENT_UPLOAD_DIR } from './constants/paths.js';
 
 dotenv.config();
 
@@ -21,6 +22,8 @@ export const setupServer = () => {
       limit: '100kb',
     }),
   );
+
+  app.use('/uploads', express.static(PERMANENT_UPLOAD_DIR));
   app.use(router);
   app.use(notFoundHandler);
   app.use(errorHandlerMiddlewares);

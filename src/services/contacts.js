@@ -1,6 +1,7 @@
 import createHttpError from 'http-errors';
 import { Contact } from '../db/models/contact.js';
 import { createPaginationData } from '../utils/createPaginationData.js';
+import { saveFile } from '../utils/save-file.js';
 
 export const getAllContacts = async ({
   page,
@@ -67,19 +68,28 @@ export const getContactById = async (contactId, userId) => {
   return contact;
 };
 
-export const createContact = async (payload) => {
-  const newContact = await Contact.create(payload);
+export const createContact = async (payload, file) => {
+  let photoUrl = '';
+  if (file) {
+    photoUrl = await saveFile(file);
+  }
+  const newContact = await Contact.create({ ...payload, photo: photoUrl });
   return newContact;
 };
 
 export const updateContact = async (
   contactId,
   payload,
-  { userId, upsert = false } = {},
+  { userId, upsert = false, file } = {},
 ) => {
+  const updatedFields = { ...payload };
+  if (file) {
+    const photoUrl = await saveFile(file);
+    updatedFields.photo = photoUrl;
+  }
   const contact = await Contact.findOneAndUpdate(
     { _id: contactId, userId },
-    { $set: payload },
+    { $set: updatedFields },
     {
       new: true,
       upsert,
@@ -96,7 +106,12 @@ export const updateContact = async (
   return { contact, isNew };
 };
 
-export const upsertContact = async (contactId, payload, userId) => {
+export const upsertContact = async (contactId, payload, userId, file) => {
+  const updatedFields = { ...payload };
+  if (file) {
+    const photoUrl = await saveFile(file);
+    updatedFields.photo = photoUrl;
+  }
   const contact = await Contact.findOne({ _id: contactId, userId });
   if (contact) {
     contact.set(payload);
@@ -107,6 +122,20 @@ export const upsertContact = async (contactId, payload, userId) => {
       contact: await Contact.create({ ...payload, userId }),
     };
   }
+};
+
+export const uploadContactsAvatar = async (contactId, file, userId) => {
+  await getContactById(contactId, userId);
+  const url = await saveFile(file);
+  const contact = await Contact.findByIdAndUpdate(
+    { _id: contactId, userId },
+    { photo: url },
+    { new: true },
+  );
+  if (!contact) {
+    throw createHttpError(404, 'Contact not found');
+  }
+  return contact;
 };
 
 export const deleteContactById = async (contactId, userId) => {

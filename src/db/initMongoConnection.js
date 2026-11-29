@@ -1,13 +1,14 @@
+import { ENV_VARS } from '../constants/envVars.js';
 import { getEnvVar } from '../utils/getEnvVar.js';
 
 import mongoose from 'mongoose';
 
 export const initMongoConnection = async () => {
   try {
-    const user = getEnvVar('MONGODB_USER');
-    const password = getEnvVar('MONGODB_PASSWORD');
-    const host = getEnvVar('MONGODB_HOST');
-    const db = getEnvVar('MONGODB_DB');
+    const user = getEnvVar(ENV_VARS.MONGODB_USER);
+    const password = getEnvVar(ENV_VARS.MONGODB_PASSWORD);
+    const host = getEnvVar(ENV_VARS.MONGODB_HOST);
+    const db = getEnvVar(ENV_VARS.MONGODB_DB);
     const uri = `mongodb+srv://${encodeURIComponent(user)}:${encodeURIComponent(password)}@${host}/${db}?retryWrites=true&w=majority&appName=Cluster0`;
 
     await mongoose.connect(uri);
