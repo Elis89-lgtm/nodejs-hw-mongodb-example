@@ -5,10 +5,15 @@ import { saveFileToCloudinary } from './save-file-to-cloudinary.js';
 import { saveFileToLocal } from './save-file-to-local.js';
 
 export const saveFile = async (file) => {
-  if (getEnvVar(ENV_VARS.FILE_SAVING_STRATEGY) === 'cloudinary') {
+  const strategy = getEnvVar(ENV_VARS.FILE_SAVING_STRATEGY);
+
+  if (strategy === 'cloudinary') {
     return await saveFileToCloudinary(file);
-  } else if (getEnvVar(ENV_VARS.FILE_SAVING_STRATEGY) === 'local') {
+  }
+
+  if (strategy === 'local') {
     return await saveFileToLocal(file);
   }
-  throw createHttpError('Unknown file storage policy');
+
+  throw createHttpError(500, 'Unknown file storage policy');
 };

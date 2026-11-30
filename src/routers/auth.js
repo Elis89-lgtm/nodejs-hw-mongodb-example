@@ -30,7 +30,7 @@ authRouter.post('/logout', logoutUserController);
 authRouter.post('/refresh', refreshSessionController);
 
 authRouter.post(
-  '/request-reset-password-email',
+  '/send-reset-email',
   validateBody(requestResetPasswordEmailValidationSchema),
   requestResetPasswordEmailController,
 );

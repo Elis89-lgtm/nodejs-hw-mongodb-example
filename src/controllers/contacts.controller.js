@@ -1,3 +1,4 @@
+import createHttpError from 'http-errors';
 import {
   createContact,
   deleteContactById,
@@ -61,8 +62,10 @@ export const createContactController = async (req, res) => {
 
 export const patchContactController = async (req, res) => {
   const { contactId } = req.params;
-  const contact = await updateContact(contactId, req.body, {
-    upsert: false,
+  if (!req.file && Object.keys(req.body).length === 0) {
+    throw createHttpError(400, 'No fields to update');
+  }
+  const { contact } = await updateContact(contactId, req.body, {
     userId: req.user._id,
     file: req.file,
   });
@@ -92,7 +95,7 @@ export const uploadContactsAvatarController = async (req, res) => {
   const { contactId } = req.params;
   const contact = await uploadContactsAvatar(contactId, req.file, req.user._id);
   return res.json({
-    message: `Successfully updated contacts foto with id ${contactId}!`,
+    message: `Successfully updated contacts photo with id ${contactId}!`,
     status: 200,
     data: contact,
   });

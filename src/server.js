@@ -1,7 +1,7 @@
 import express from 'express';
 import pino from 'pino-http';
 import cors from 'cors';
-import dotenv from 'dotenv';
+
 import { getEnvVar } from './utils/getEnvVar.js';
 import { errorHandlerMiddlewares } from './middlewares/errorHandler.js';
 import { notFoundHandler } from './middlewares/notFoundHandler.js';
@@ -9,8 +9,6 @@ import { requestIdMiddleware } from './middlewares/request-id-middleware.js';
 import router from './routers/index.js';
 import cookieParser from 'cookie-parser';
 import { PERMANENT_UPLOAD_DIR } from './constants/paths.js';
-
-dotenv.config();
 
 export const setupServer = () => {
   const app = express();

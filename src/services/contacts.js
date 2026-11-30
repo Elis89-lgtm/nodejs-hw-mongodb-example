@@ -80,10 +80,11 @@ export const createContact = async (payload, file) => {
 export const updateContact = async (
   contactId,
   payload,
-  { userId, upsert = false, file } = {},
+  { userId, file } = {},
 ) => {
   const updatedFields = { ...payload };
   if (file) {
+    await getContactById(contactId, userId);
     const photoUrl = await saveFile(file);
     updatedFields.photo = photoUrl;
   }
@@ -92,7 +93,7 @@ export const updateContact = async (
     { $set: updatedFields },
     {
       new: true,
-      upsert,
+
       runValidators: true,
       setDefaultsOnInsert: true,
     },
@@ -100,10 +101,8 @@ export const updateContact = async (
   if (!contact) {
     throw createHttpError(404, 'Contact not found');
   }
-  const isNew =
-    upsert && contact.createdAt?.getTime() === contact.updatedAt?.getTime();
 
-  return { contact, isNew };
+  return { contact };
 };
 
 export const upsertContact = async (contactId, payload, userId, file) => {
@@ -126,8 +125,11 @@ export const upsertContact = async (contactId, payload, userId, file) => {
 
 export const uploadContactsAvatar = async (contactId, file, userId) => {
   await getContactById(contactId, userId);
+  if (!file) {
+    throw createHttpError(400, 'Photo is required');
+  }
   const url = await saveFile(file);
-  const contact = await Contact.findByIdAndUpdate(
+  const contact = await Contact.findOneAndUpdate(
     { _id: contactId, userId },
     { photo: url },
     { new: true },

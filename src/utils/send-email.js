@@ -21,6 +21,9 @@ export const sendEmail = async ({ email, html, subject }) => {
     });
   } catch (err) {
     console.error(err);
-    throw createHttpError(500, 'Failed to send email');
+    throw createHttpError(
+      500,
+      'Failed to send the email, please try again later.',
+    );
   }
 };

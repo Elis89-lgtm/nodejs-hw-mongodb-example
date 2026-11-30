@@ -8,6 +8,5 @@ export const createContactSchema = Joi.object({
   isFavourite: Joi.boolean().optional(),
   contactType: Joi.string()
     .valid(...CONTACT_TYPES)
-    .default('personal')
-    .required(),
+    .default('personal'),
 });

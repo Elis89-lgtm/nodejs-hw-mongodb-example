@@ -75,7 +75,7 @@ export const resetPasswordController = async (req, res) => {
   await resetPassword(req.body);
   res.send({
     status: 200,
-    message: 'Successfully reset password!',
+    message: 'Password has been successfully reset!',
     data: {},
   });
 };

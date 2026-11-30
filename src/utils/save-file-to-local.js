@@ -9,7 +9,7 @@ export const saveFileToLocal = async (file) => {
   try {
     const newPath = path.join(PERMANENT_UPLOAD_DIR, file.filename);
     await fs.rename(file.path, newPath);
-    const url = `${getEnvVar(ENV_VARS.BACKEND_DOMAIN)}/uploads/{file.filename}`;
+    const url = `${getEnvVar(ENV_VARS.BACKEND_DOMAIN)}/uploads/${file.filename}`;
     return url;
   } catch (err) {
     console.error(err);
