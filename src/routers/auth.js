@@ -7,9 +7,11 @@ import {
   refreshSessionController,
   registerUserController,
   requestResetPasswordEmailController,
+  resetPasswordController,
 } from '../controllers/auth.js';
 import { loginUserValidationSchema } from '../validation/loginUserValidationSchema.js';
 import { requestResetPasswordEmailValidationSchema } from '../validation/requestResetPasswordEmailValidationSchema.js';
+import { resetPasswordValidationSchema } from '../validation/resetPasswordValidationSchema.js';
 
 const authRouter = Router();
 authRouter.post(
@@ -31,6 +33,11 @@ authRouter.post(
   '/request-reset-password-email',
   validateBody(requestResetPasswordEmailValidationSchema),
   requestResetPasswordEmailController,
+);
+authRouter.post(
+  '/reset-pwd',
+  validateBody(resetPasswordValidationSchema),
+  resetPasswordController,
 );
 
 export default authRouter;
