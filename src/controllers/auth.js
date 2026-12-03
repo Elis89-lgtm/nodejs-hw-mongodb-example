@@ -6,7 +6,6 @@ import {
   requestResetPasswordEmail,
   resetPassword,
 } from '../services/auth.js';
-import { getGoogleOAuthUrl } from '../utils/google-oauth-client.js';
 
 const setupSessionCookies = (session, res) => {
   res.cookie('sessionId', session.id, {
@@ -78,14 +77,5 @@ export const resetPasswordController = async (req, res) => {
     status: 200,
     message: 'Password has been successfully reset!',
     data: {},
-  });
-};
-export const getGoogleOauthUrlController = (req, res) => {
-  const url = getGoogleOAuthUrl();
-
-  res.json({
-    status: 200,
-    message: 'Successfully logged in user Google OAuth!',
-    data: { url },
   });
 };

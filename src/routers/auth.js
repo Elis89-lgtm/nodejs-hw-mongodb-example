@@ -2,7 +2,6 @@ import { Router } from 'express';
 import { validateBody } from '../middlewares/validate-body-middleware.js';
 import { registerUserValidationSchema } from '../validation/registerUserValidationSchema.js';
 import {
-  getGoogleOauthUrlController,
   loginUserController,
   logoutUserController,
   refreshSessionController,
@@ -40,6 +39,5 @@ authRouter.post(
   validateBody(resetPasswordValidationSchema),
   resetPasswordController,
 );
-authRouter.post('/get-google-oauth-link', getGoogleOauthUrlController);
 
 export default authRouter;
