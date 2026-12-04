@@ -1,6 +1,6 @@
 import { OAuth2Client } from 'google-auth-library';
-import { getEnvVar } from './getEnvVar';
-import { ENV_VARS } from '../constants/envVars';
+import { getEnvVar } from './getEnvVar.js';
+import { ENV_VARS } from '../constants/envVars.js';
 import createHttpError from 'http-errors';
 
 const oAuth2Client = new OAuth2Client({
