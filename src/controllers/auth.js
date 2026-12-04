@@ -1,4 +1,5 @@
 import {
+  authorizeWithGoogleOauth,
   loginUser,
   logoutUser,
   refreshSession,
@@ -87,5 +88,16 @@ export const getGoogleOauthUrlController = (req, res) => {
     status: 200,
     message: 'Successfully logged in user Google OAuth!',
     data: { url },
+  });
+};
+export const authorizeWithGoogleOauthController = async (req, res) => {
+  const session = await authorizeWithGoogleOauth(req.body.code);
+  setupSessionCookies(session, res);
+  res.json({
+    status: 200,
+    message: 'Successfully logged in user with Google OAuth',
+    data: {
+      accessToken: session.accessToken,
+    },
   });
 };

@@ -2,7 +2,7 @@ import createHttpError from 'http-errors';
 import { User } from '../db/models/user.js';
 import bcrypt from 'bcrypt';
 import { Session } from '../db/models/session.js';
-import crypto from 'node:crypto';
+import crypto, { randomBytes } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { getEnvVar } from '../utils/getEnvVar.js';
 import { ENV_VARS } from '../constants/envVars.js';
@@ -12,6 +12,10 @@ import { TEMPLATE_DIR } from '../constants/paths.js';
 import Handlebars from 'handlebars';
 
 import { sendEmail } from '../utils/send-email.js';
+import {
+  getAuthInfo,
+  getGoogleOAuthUrl,
+} from '../utils/google-oauth-client.js';
 
 const resetPasswordTemplate = fs
   .readFileSync(path.join(TEMPLATE_DIR, 'reset-password-email-template.html'))
@@ -122,9 +126,30 @@ export const resetPassword = async ({ token, password }) => {
   if (!user) {
     throw createHttpError(404, 'User not found');
   }
-
   const hashedPassword = await bcrypt.hash(password, 10);
 
   await User.findByIdAndUpdate(tokenPayload.sub, { password: hashedPassword });
   await Session.findOneAndDelete({ userId: tokenPayload.sub });
+};
+export const getGoogleAuthUrl = () => getGoogleOAuthUrl();
+export const authorizeWithGoogleOauth = async (code) => {
+  const payload = await getAuthInfo(code);
+  const { email } = payload;
+
+  let user = await User.findOne({ email });
+
+  if (!user) {
+    user = await User.create({
+      name: payload.name,
+      email: payload - email,
+      password: await bcrypt.hash(randomBytes(20), 10),
+      avatarUrl: payload.picture,
+    });
+  }
+  await Session.findOneAndDelete({ userId: user._id });
+  const session = await Session.create({
+    ...createSession(),
+    userId: user._id,
+  });
+  return session;
 };

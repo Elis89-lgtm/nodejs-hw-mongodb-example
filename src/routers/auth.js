@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { validateBody } from '../middlewares/validate-body-middleware.js';
 import { registerUserValidationSchema } from '../validation/registerUserValidationSchema.js';
 import {
+  authorizeWithGoogleOauthController,
   getGoogleOauthUrlController,
   loginUserController,
   logoutUserController,
@@ -13,6 +14,7 @@ import {
 import { loginUserValidationSchema } from '../validation/loginUserValidationSchema.js';
 import { requestResetPasswordEmailValidationSchema } from '../validation/requestResetPasswordEmailValidationSchema.js';
 import { resetPasswordValidationSchema } from '../validation/resetPasswordValidationSchema.js';
+import { authorizeWithGoogleOauthValidationSchema } from '../validation/authorize-with-google-ouath.js';
 
 const authRouter = Router();
 authRouter.post(
@@ -41,5 +43,10 @@ authRouter.post(
   resetPasswordController,
 );
 authRouter.post('/get-google-oauth-link', getGoogleOauthUrlController);
+authRouter.post(
+  '/authorize-with-google-oauth',
+  validateBody(authorizeWithGoogleOauthValidationSchema),
+  authorizeWithGoogleOauthController,
+);
 
 export default authRouter;
